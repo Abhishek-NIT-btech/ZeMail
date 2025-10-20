@@ -1,0 +1,94 @@
+/reachinbox-onebox/
+│
+├── .vscode/
+│   └── settings.json
+│
+├── backend/
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── api/
+│   │   │   ├── email.routes.js
+│   │   │   ├── reply.routes.js
+│   │   │   ├── auth.routes.js     # For user signup/login
+│   │   │   ├── agenda.routes.js   # To add/manage agenda items
+│   │   │   └── index.js           # Main router that combines all routes
+│   │   │
+│   │   ├── config/
+│   │   │   ├── db.js              # MongoDB (Mongoose) connection
+│   │   │   ├── elastic.js         # Elasticsearch client
+│   │   │   └── chroma.js          # ChromaDB client
+│   │   │
+│   │   ├── controllers/
+│   │   │   ├── email.controller.js  # Logic for searching emails
+│   │   │   ├── reply.controller.js  # Logic for RAG replies
+│   │   │   ├── auth.controller.js   # Logic for register, login
+│   │   │   └── agenda.controller.js # Logic for adding/deleting agenda items
+│   │   │
+│   │   ├── middleware/
+│   │   │   ├── auth.middleware.js   # Verifies JWT token
+│   │   │   └── error.middleware.js  # Handles global errors
+│   │   │
+│   │   ├── models/
+│   │   │   ├── user.model.js        # Mongoose schema for User (w/ IMAP config)
+│   │   │   └── agenda.model.js      # Mongoose schema for Agenda text
+│   │   │
+│   │   ├── services/
+│   │   │   ├── imap.service.js      # Manages node-imap, IDLE, parsing
+│   │   │   ├── elastic.service.js   # Indexing & searching emails
+│   │   │   ├── ai.service.js        # categorizeEmail(), suggestReply(), embedText()
+│   │   │   ├── vector.service.js    # embedAndStore(), queryAgenda() (ChromaDB)
+│   │   │   ├── db.service.js        # CRUD helpers for MongoDB
+│   │   │   └── notify.service.js    # Sends Slack & Webhook alerts
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── crypto.utils.js    # Encryption for IMAP passwords
+│   │   │   └── token.utils.js     # Generates/verifies JWT
+│   │   │
+│   │   └── app.js                 # Express server setup (middleware, routes)
+│   │
+│   ├── .env                       # All secret keys and config
+│   ├── .env.example               # Template for .env
+│   ├── .gitignore                 # Ignores node_modules, .env
+│   ├── index.js                   # Entry point (imports app.js, starts server)
+│   └── package.json               # Backend dependencies (Express, Mongoose, etc.)
+│
+├── frontend/
+│   │
+│   ├── src/
+│   │   │
+│   │   ├── api/
+│   │   │   └── apiClient.js       # Axios instance with base URL
+│   │   │
+│   │   ├── assets/
+│   │   │   └── logo.svg           # Example asset
+│   │   │
+│   │   ├── components/
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── EmailList.jsx
+│   │   │   ├── EmailListItem.jsx
+│   │   │   ├── EmailDetail.jsx
+│   │   │   ├── SearchBar.jsx
+│   │   │   └── AiSuggest.jsx
+│   │   │
+│   │   ├── hooks/
+│   │   │   ├── useEmails.js       # Fetches/searches emails
+│   │   │   └── useAuth.js         # Manages user login state
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── OneboxPage.jsx     # Main layout (Sidebar, List, Detail)
+│   │   │   ├── LoginPage.jsx
+│   │   │   └── SettingsPage.jsx   # Page to add IMAP/Agenda
+│   │   │
+│   │   ├── App.jsx                # Main React app component (routing)
+│   │   ├── index.css              # Global styles
+│   │   └── main.jsx               # React entry point (renders App)
+│   │
+│   ├── .gitignore
+│   ├── index.html
+│   ├── package.json               # Frontend dependencies (React, Axios)
+│   └── vite.config.js           # Vite configuration
+│
+├── .gitignore                     # Root gitignore (for .vscode, etc.)
+├── docker-compose.yml             # Runs MongoDB, Elasticsearch, ChromaDB
+└── README.md                      # Project setup and demo instructions

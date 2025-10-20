@@ -1,0 +1,343 @@
+/* --- 1. Global Reset & Variables --- */
+:root {
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+  --bg-color: #f6f8fa;
+  --sidebar-bg: #ffffff;
+  --email-list-bg: #ffffff;
+  --detail-bg: #ffffff;
+
+  --text-color: #24292e;
+  --text-color-light: #586069;
+  --text-color-extra-light: #6a737d;
+
+  --border-color: #e1e4e8;
+  --border-radius: 6px;
+
+  --brand-color: #0366d6;
+  --brand-color-light: #f1f8ff;
+  --selected-bg: #f1f8ff;
+
+  --category-interested: #28a745;
+  --category-not-interested: #cb2431;
+  --category-meeting: #0366d6;
+  --category-default: #6a737d;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- 2. Main App Layout --- */
+.onebox-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.main-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.email-panel {
+  display: flex;
+  flex-grow: 1;
+  height: calc(100% - 60px); /* Account for search bar */
+  overflow: hidden;
+}
+
+/* --- 3. Sidebar Component --- */
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.sidebar .filters {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar .filters label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color-light);
+}
+
+.sidebar .filters select {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: #fff;
+  appearance: none;
+}
+
+/* --- 4. SearchBar Component --- */
+.search-bar {
+  display: flex;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--sidebar-bg);
+  height: 60px;
+}
+
+.search-bar input[type='text'] {
+  flex-grow: 1;
+  padding: 0 12px;
+  font-size: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+  outline: none;
+}
+
+.search-bar input[type='text']:focus {
+  border-color: var(--brand-color);
+  box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.3);
+  z-index: 1;
+}
+
+.search-bar button {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--brand-color);
+  border: 1px solid var(--brand-color);
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+  cursor: pointer;
+  margin-left: -1px;
+}
+
+.search-bar button:hover {
+  background-color: #0056b3;
+}
+
+/* --- 5. EmailList Component --- */
+.email-list {
+  width: 340px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border-color);
+  overflow-y: auto;
+  background-color: var(--email-list-bg);
+}
+
+.email-list.loading,
+.email-list.error,
+.email-list.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-color-light);
+}
+
+.email-list-item {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.1s ease-in-out;
+}
+
+.email-list-item:hover {
+  background-color: var(--bg-color);
+}
+
+.email-list-item.selected {
+  background-color: var(--selected-bg);
+  border-right: 3px solid var(--brand-color);
+}
+
+.email-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.email-from {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-color);
+}
+
+.email-category {
+  font-size: 10px;
+  font-weight: 600;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  background-color: var(--category-default);
+}
+
+/* Category Colors */
+.email-category[data-category='Interested'] {
+  background-color: var(--category-interested);
+}
+.email-category[data-category='Not Interested'] {
+  background-color: var(--category-not-interested);
+}
+.email-category[data-category='Meeting Booked'] {
+  background-color: var(--category-meeting);
+}
+
+.email-subject {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-color-light);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-snippet {
+  font-size: 13px;
+  color: var(--text-color-extra-light);
+  line-height: 1.4;
+  height: 2.8em; /* 2 lines */
+  overflow: hidden;
+}
+
+/* --- 6. EmailDetail Component --- */
+.email-detail {
+  flex-grow: 1;
+  background-color: var(--detail-bg);
+  overflow-y: auto;
+  padding: 32px 40px;
+}
+
+.email-detail.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color-light);
+  font-size: 16px;
+}
+
+.detail-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+}
+
+.detail-header h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.detail-header p {
+  font-size: 14px;
+  color: var(--text-color-light);
+  line-height: 1.5;
+}
+
+.detail-header p strong {
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.email-body {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-color);
+  white-space: pre-wrap; /* Preserves line breaks and whitespace */
+  word-wrap: break-word;
+  font-family: var(--font-family);
+}
+
+.email-actions {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.email-actions button {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--brand-color);
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.email-actions button:hover {
+  background-color: #0056b3;
+}
+
+/* --- 7. AiSuggest Component --- */
+.ai-suggestion {
+  margin-top: 24px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.ai-suggestion h4 {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ai-suggestion p,
+.ai-suggestion textarea {
+  padding: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ai-suggestion p.error {
+  color: var(--category-not-interested);
+}
+
+.ai-suggestion textarea {
+  width: 100%;
+  border: none;
+  background-color: transparent;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  resize: vertical;
+  min-height: 200px;
+  outline: none;
+}
